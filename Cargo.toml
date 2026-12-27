@@ -1,0 +1,40 @@
+[package]
+name = "checkpoint-daemon"
+version = "0.1.0"
+edition = "2021"
+description = "Hookless, low-overhead Rust checkpoint daemon and CLI for resumable multi-agent development."
+license = "MIT"
+repository = "https://github.com/melbinjp/checkpoint-daemon"
+readme = "README.md"
+keywords = ["git", "checkpoint", "daemon", "rollback", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+
+[lib]
+name = "checkpoint_daemon"
+path = "src/lib.rs"
+
+[[bin]]
+name = "chk"
+path = "src/bin/chk.rs"
+
+[[bin]]
+name = "chkd"
+path = "src/bin/chkd.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4.5", features = ["derive"] }
+notify = { version = "7.0", default-features = false, features = ["macos_fsevent"] }
+regex = "1.11"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+tempfile = "3.14"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

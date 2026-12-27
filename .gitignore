@@ -1,0 +1,9 @@
+# Ignore build artifacts, runtime checkpoint stores, and local secrets.
+/target/
+.checkpoints/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
